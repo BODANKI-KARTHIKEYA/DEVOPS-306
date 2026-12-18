@@ -1,0 +1,10 @@
+import mongoose from 'mongoose';
+const {Schema}=mongoose; const id=Schema.Types.ObjectId;
+const model=(name,fields,options={})=>mongoose.model(name,new Schema(fields,{timestamps:true,...options}));
+export const User=model('User',{name:{type:String,required:true},email:{type:String,unique:true,required:true,lowercase:true},passwordHash:{type:String,required:true,select:false},role:{type:String,enum:['admin','driver','student'],required:true},code:String,phone:String,active:{type:Boolean,default:true},bus:{type:id,ref:'Bus'},department:String,academicYear:String,licenseNumber:String,pickup:String});
+export const Route=model('Route',{name:{type:String,required:true},stops:[{name:String,lat:Number,lng:Number,time:String}]});
+export const Bus=model('Bus',{number:{type:String,required:true,unique:true},registration:String,capacity:{type:Number,min:1,default:40},route:{type:id,ref:'Route'},status:{type:String,default:'offline'},maintenance:String,location:{lat:Number,lng:Number,speed:Number,heading:Number,accuracy:Number,timestamp:Date,simulated:Boolean}});
+const tripSchema=new Schema({bus:{type:id,ref:'Bus',required:true},driver:{type:id,ref:'User'},start:Date,end:Date,active:Boolean},{timestamps:true});tripSchema.index({bus:1},{unique:true,partialFilterExpression:{active:true}});export const Trip=mongoose.model('Trip',tripSchema);
+export const Notification=model('Notification',{title:String,message:String,bus:{type:id,ref:'Bus'},author:{type:id,ref:'User'},readBy:[id]});
+export const Complaint=model('Complaint',{student:{type:id,ref:'User'},subject:String,message:String,status:{type:String,default:'pending'},response:String});
+export const History=model('History',{bus:id,trip:id,location:Schema.Types.Mixed,expires:{type:Date,index:{expires:0}}});

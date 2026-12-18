@@ -1,0 +1,1 @@
+{"name":"campusride","private":true,"workspaces":["backend","frontend"],"scripts":{"dev":"concurrently \"npm run dev -w backend\" \"npm run dev -w frontend\"","seed":"npm run seed -w backend","build":"npm run build -w frontend","test":"npm run test -w backend"},"devDependencies":{"concurrently":"^9.1.2"}}

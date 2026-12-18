@@ -1,0 +1,2 @@
+export function validGPS(p){return p && Number.isFinite(p.lat)&&Math.abs(p.lat)<=90&&Number.isFinite(p.lng)&&Math.abs(p.lng)<=180&&Number.isFinite(p.accuracy)&&p.accuracy>=0&&p.accuracy<=200&&Number.isFinite(p.timestamp)&&Math.abs(Date.now()-p.timestamp)<60000;}
+export function distance(a,b){const r=Math.PI/180,d=Math.sin((b.lat-a.lat)*r/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin((b.lng-a.lng)*r/2)**2;return 6371*2*Math.asin(Math.sqrt(Math.min(1,d)));}
